@@ -112,3 +112,9 @@ mcs -target:library -optimize -out:mb_Plainsong.dll -nostdlib -noconfig \
 - The theme is built on **Cheetah DNA** by **hiccup**, who shares it for anyone to edit and publish. [See the forum thread](https://getmusicbee.com/forum/index.php?topic=35418.msg193646#msg193646). Thank you.
 - `src/MusicBeeInterface.cs` is MusicBee's plugin interface, in the copy kept by [DiscordBee](https://github.com/sll552/DiscordBee) under the Apache License 2.0. The licence is in `third-party`.
 - [MusicBee](https://getmusicbee.com) is made by Steven Mayall. This project is not connected to it.
+
+## Licence
+
+[MIT](LICENSE). You can use, change and share this, as long as you keep the copyright notice.
+
+Two parts come from other people and keep their own terms: `src/MusicBeeInterface.cs` is under the Apache License 2.0, and the theme's Cheetah DNA comments should stay in the file, as its author asks.
