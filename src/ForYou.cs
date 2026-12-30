@@ -246,18 +246,26 @@ namespace MusicBeePlugin
       int w = (int)(0.4 * rate / Hop);
       double[] on = new double[frames]; double run = 0;
       for (int i = 0; i < frames; i++) { run += flux[i]; if (i >= w) run -= flux[i - w]; on[i] = Math.Max(0, flux[i] - run / Math.Min(i + 1, w)); }
+      double mean = on.Average(); for (int i = 0; i < frames; i++) on[i] -= mean;
       double fps = (double)rate / Hop, best = 0;
       int lo = (int)(fps * 60 / 185), hi = (int)(fps * 60 / 62) + 1;
-      double[] ac = new double[hi * 2 + 3];
-      for (int lag = 1; lag < ac.Length && lag < frames; lag++) { double a = 0; for (int i = lag; i < frames; i++) a += on[i] * on[i - lag]; ac[lag] = a / (frames - lag); }
-      for (int lag = lo; lag <= hi; lag++)
+      double[] ac = new double[hi * 8 + 12];
+      for (int lag = 0; lag < ac.Length && lag < frames - 1; lag++) { double a = 0; for (int i = lag; i < frames; i++) a += on[i] * on[i - lag]; ac[lag] = a / (frames - lag); }
+      // A true beat also repeats after two, four and eight beats. An off-beat pattern (three against four) does not.
+      Func<double, int, double> peak = (at, room) => { double m = double.MinValue; for (int i = (int)Math.Round(at) - room; i <= (int)Math.Round(at) + room; i++) if (i > 0 && i < ac.Length) m = Math.Max(m, ac[i]); return m; };
+      for (double lag = lo; lag <= hi; lag += 0.25)
       {
-        double o = Math.Log(fps * 60 / lag / 112, 2) / 0.75;
-        double v = (ac[lag] + 0.5 * Math.Max(ac[2 * lag], Math.Max(ac[2 * lag - 1], ac[2 * lag + 1]))) * Math.Exp(-0.5 * o * o);
+        double o = Math.Log(fps * 60 / lag / 108, 2) / 0.8;
+        double v = (0.7 * peak(lag, 0) + 0.7 * peak(2 * lag, 0) + peak(4 * lag, 1) + 0.7 * peak(8 * lag, 1)) * Math.Exp(-0.5 * o * o);
         if (v <= best) continue;
-        best = v;
-        double den = ac[lag - 1] - 2 * ac[lag] + ac[lag + 1], shift = Math.Abs(den) < 1e-12 ? 0 : 0.5 * (ac[lag - 1] - ac[lag + 1]) / den;
-        s.Bpm = fps * 60 / (lag + Math.Max(-0.5, Math.Min(0.5, shift)));
+        best = v; s.Bpm = lag;
+      }
+      if (s.Bpm > 0)
+      {
+        // The eighth repeat gives the finest reading of the spacing.
+        int at = (int)Math.Round(s.Bpm * 8), top8 = at; for (int i = at - 3; i <= at + 3; i++) if (i > 1 && i < ac.Length - 1 && ac[i] > ac[top8]) top8 = i;
+        double den = ac[top8 - 1] - 2 * ac[top8] + ac[top8 + 1], shift = Math.Abs(den) < 1e-12 ? 0 : 0.5 * (ac[top8 - 1] - ac[top8 + 1]) / den;
+        s.Bpm = fps * 60 * 8 / (top8 + Math.Max(-0.5, Math.Min(0.5, shift)));
       }
 
       // Key: which of the 24 scales the notes fit best.
@@ -380,7 +388,7 @@ namespace MusicBeePlugin
     internal History history;
     private readonly Dictionary<string, Sound> sounds = new Dictionary<string, Sound>(StringComparer.OrdinalIgnoreCase);
     private bool soundsRead; private int listening;
-    private string SoundsFile { get { return Path.Combine(store.Folder, "tempo.txt"); } }
+    private string SoundsFile { get { return Path.Combine(store.Folder, "tempo2.txt"); } }
 
     private string[] Queue(out int now)
     {
@@ -442,6 +450,7 @@ namespace MusicBeePlugin
     private void ReadSounds()
     {
       if (soundsRead) return; soundsRead = true;
+      string old = Path.Combine(store.Folder, "tempo.txt"); if (File.Exists(old)) File.Delete(old); // readings from before the beat finding was improved
       if (!File.Exists(SoundsFile)) return;
       foreach (string line in File.ReadAllLines(SoundsFile, Encoding.UTF8))
       {
