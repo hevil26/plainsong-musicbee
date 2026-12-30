@@ -25,6 +25,7 @@ Needs a Windows PC with MusicBee installed, and a way to run commands on that PC
    - Panel: layout button beside the search box, Arrange Panels. Drag **plainsong** from the list to "right main panel" and save.
    - Now Playing tab, optional: layout button, Main Panel, Theater Mode, Plainsong Now Playing.
    - Small window, optional: menu, Switch to Compact Player. Then menu, Customise Panel, theater skin, Plainsong Cover or Plainsong Plain.
+   - Cross button, optional: menu, Edit, Preferences, Plugins, Plainsong, tick "Clicking the cross hides MusicBee in the tray". If two MusicBee icons show by the clock, untick "always show tray icon" under General.
 5. **Check it.** The panel should show "For you" and "My picks". If it is blank, read the last lines of `ErrorLog.dat` in the data folder and look for "Plainsong".
 
 To remove it, close MusicBee and run `install.ps1 -Uninstall`. The person's pins, moods and history stay in the `Plainsong` folder unless they ask for that to be deleted.

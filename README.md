@@ -23,6 +23,12 @@ The pictures here use made-up songs.
 - **Credits**: who sang, wrote, composed and produced the song that is playing.
 - **Start from a song** and **Play less often**: right-click any song, then choose Plainsong.
 
+**Keep playing in the tray**, if you turn it on
+
+- The cross hides MusicBee in the tray by the clock, and the music keeps playing.
+- Click the tray icon, or open MusicBee again, to bring it back.
+- Right-click the icon for play or pause, next song, and **Quit MusicBee**.
+
 ![Your year](images/your-year.png)
 
 The three layouts are a Now Playing page with a big picture and the queue, and two looks for the Compact Player: Cover and Plain.
@@ -51,6 +57,8 @@ You should now see a black and coral MusicBee, with a panel that says **For you*
 - **Now Playing page:** open the Now Playing tab, click the layout button, then Main Panel, Theater Mode, **Plainsong Now Playing**.
 - **Small window:** in the menu, choose Switch to Compact Player. Then open the menu again, choose Customise Panel, tick **theater skin**, and pick **Plainsong Cover** or **Plainsong Plain**.
 
+- **Keep playing in the tray:** open the menu, then Edit, **Preferences**, **Plugins**. Find **Plainsong**, tick **Clicking the cross hides MusicBee in the tray**, and save. If you then see two MusicBee icons by the clock, untick **always show tray icon** under General.
+
 ### Let Claude do it
 
 If you use Claude on your PC, in Claude Code or the Claude desktop app, you can paste this instead of steps 1 to 4:
@@ -68,6 +76,7 @@ Claude needs to be able to run commands on your PC for this. It uses the same in
 | "I found more than one MusicBee data folder" | You have two versions of MusicBee. Use "Copy the files yourself" below, with the folder for the one you use |
 | Plainsong is not in the skin list, or the panel is blank | Close MusicBee and open it again |
 | You want the old look back | Menu, **Select Skin**, and pick another skin |
+| The cross no longer closes MusicBee | That is the tray setting. Right-click the tray icon and choose **Quit MusicBee**, or untick the setting under Plugins |
 | You want to remove it | Close MusicBee and double-click **Remove Plainsong** |
 
 ### Copy the files yourself
@@ -92,6 +101,7 @@ It was made and tested on Windows 11 with the Microsoft Store version of MusicBe
 - It never goes online. There is no network code in it.
 - It never changes your music files, tags or saved playlists.
 - Pressing a mood, mix or pin replaces the current queue.
+- The tray setting is off until you turn it on. While MusicBee is hidden, it checks twice a second whether you have opened MusicBee again. At any other time it checks nothing.
 - It keeps three small text files in a `Plainsong` folder inside the data folder: your choices, your play history, and the tempo and key it worked out.
 
 Moods and similar songs come from titles, tags, playlists and credits, so they are only as good as what your files contain.

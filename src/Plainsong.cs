@@ -33,12 +33,12 @@ namespace MusicBeePlugin
       about.TargetApplication = "";
       about.Type = PluginType.General;
       about.VersionMajor = 1;
-      about.VersionMinor = 1;
-      about.Revision = 2;
+      about.VersionMinor = 2;
+      about.Revision = 0;
       about.MinInterfaceVersion = MinInterfaceVersion;
       about.MinApiRevision = 51;
       about.ReceiveNotifications = ReceiveNotificationFlags.PlayerEvents | ReceiveNotificationFlags.TagEvents;
-      about.ConfigurationPanelHeight = 0;
+      about.ConfigurationPanelHeight = SettingsHeight;
       return about;
     }
 
@@ -53,9 +53,9 @@ namespace MusicBeePlugin
       }
     }
 
-    public bool Configure(IntPtr panelHandle) { return false; }
-    public void SaveSettings() { }
-    public void Close(PluginCloseReason reason) { if (board != null) { board.ClearArt(); } }
+    public bool Configure(IntPtr panelHandle) { try { ShowSettings(panelHandle); } catch (Exception e) { Log(e); } return false; }
+    public void SaveSettings() { try { KeepSettings(); } catch (Exception e) { Log(e); } }
+    public void Close(PluginCloseReason reason) { try { EndTray(reason == PluginCloseReason.MusicBeeClosing); } catch (Exception e) { Log(e); } if (board != null) { board.ClearArt(); } }
     public void Uninstall() { }
 
     public void ReceiveNotification(string sourceFileUrl, NotificationType type)
@@ -64,10 +64,11 @@ namespace MusicBeePlugin
       {
         switch (type)
         {
-          case NotificationType.PluginStartup: Start(); AddMenu(); break;
+          case NotificationType.PluginStartup: Start(); AddMenu(); ApplyTray(); break;
           case NotificationType.TrackChanged:
             if (history != null) history.Started(mb.NowPlaying_GetFileUrl());
             if (board != null) board.ShowPlaying();
+            if (tray != null) tray.Playing(); else ApplyTray(); // in case the window was not ready at startup
             break;
           case NotificationType.PlayCountersChanged: if (history != null) history.Changed(sourceFileUrl); break;
           case NotificationType.TagsChanged:
@@ -277,6 +278,8 @@ namespace MusicBeePlugin
     private readonly string file;
     public readonly string Folder;
     public int Page;
+    public bool Tray;        // the cross hides MusicBee in the tray; off until chosen
+    public bool TrayTip;     // the first-time tip has been shown
     public readonly List<Pin> Pins = new List<Pin>();
     public readonly HashSet<string> Less = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     public readonly Dictionary<string, string> Mood = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -293,6 +296,8 @@ namespace MusicBeePlugin
         if (p.Length == 4 && p[0] == "pin") Pins.Add(new Pin(p[1], p[2], p[3]));
         else if (p.Length == 2 && p[0] == "less") Less.Add(p[1]);
         else if (p.Length == 3 && p[0] == "mood") Mood[p[2]] = p[1];
+        else if (p.Length == 2 && p[0] == "tray") Tray = p[1] == "1";
+        else if (p.Length == 2 && p[0] == "traytip") TrayTip = p[1] == "1";
         else if (p.Length == 2 && p[0] == "page") Page = p[1] == "1" ? 1 : 0;
       }
     }
@@ -313,12 +318,16 @@ namespace MusicBeePlugin
     public void SetLess(string f, bool on) { if (on) Less.Add(f); else Less.Remove(f); Save(); }
     public void SetMood(string f, string mood) { if (mood == null) Mood.Remove(f); else Mood[f] = mood; Save(); }
 
+    public void SetTray(bool on) { Tray = on; Save(); }
+    public void SetTrayTip() { TrayTip = true; Save(); }
     public void SetPage(int n) { if (Page != n) { Page = n; Save(); } }
 
     private void Save()
     {
       StringBuilder b = new StringBuilder();
       b.Append("page\t").Append(Page).Append("\r\n");
+      b.Append("tray\t").Append(Tray ? 1 : 0).Append("\r\n");
+      if (TrayTip) b.Append("traytip\t1\r\n");
       foreach (Pin p in Pins) b.Append("pin\t").Append(p.Kind).Append('\t').Append(p.Key).Append('\t').Append(p.Label).Append("\r\n");
       foreach (string f in Less) b.Append("less\t").Append(f).Append("\r\n");
       foreach (KeyValuePair<string, string> m in Mood) b.Append("mood\t").Append(m.Value).Append('\t').Append(m.Key).Append("\r\n");
