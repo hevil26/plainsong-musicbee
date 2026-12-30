@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<settings enableScaling="true" />
+	<!-- Plainsong: big cover and song on the left, queue on the right, lyrics on request -->
+	<element name="#Bg" type="Block" x="0" y="0" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="0" bg="0,0,0" />
+	<element name="#Left" type="Block" xAnchor="Panel.Left" x="48" yAnchor="Panel.Top" y="56" widthDock="Panel.Width.42" width="0" heightDock="Panel.Width.24" height="0" bg="0,0,0,0" />
+
+	<element name="#Cover" type="AlbumCover" xAnchor="#Left.Left" x="0" yAnchor="#Left.Top" y="0" align="Top.Left" widthDock="Panel.Width.42" width="0" heightDock="Panel.Width.24" height="0" brightness="1.0" onClick="PlayPause" />
+	<element name="#Title" type="Field" id="Title" xAnchor="#Left.Left" x="0" yAnchor="#Left.Bottom" y="20" widthDock="x:#Left.Right" width="0" multiLine="false" font="Segoe UI Semibold" style="Regular" size="17" fg="237,237,237" />
+	<element name="#Artist" type="Field" id="Artist" xAnchor="#Left.Left" x="0" yAnchor="#Title.Bottom" y="2" widthDock="x:#Left.Right" width="0" multiLine="false" font="Segoe UI" style="Regular" size="11" fg="168,168,168" />
+
+	<element name="#Head" type="Text" xAnchor="#Left.Right" x="64" yAnchor="Panel.Top" y="50" width="160" font="Segoe UI Semibold" style="Regular" size="15" fg="237,237,237">Next up</element>
+	<element type="Text" xAnchor="Panel.Right" x="-128" yAnchor="Panel.Top" y="54" width="100" font="Segoe UI" style="Regular" size="11" fg="168,168,168" mouseOverFg="242,139,122" onClick="OpenAutoHidePanel:#LyricsPanel">Lyrics</element>
+	<element name="#Queue" type="NowPlayingList" xAnchor="#Left.Right" x="64" yAnchor="Panel.Top" y="96" widthDock="x:Panel.Right" width="-48" heightDock="y:Panel.Bottom" height="-40" rowPadding="18" font="Segoe UI" style="Regular" size="11" fg="168,168,168" fg2="242,139,122" mouseOverFg="255,255,255" multiLine="false">
+		<child id="Title" align="left" widthDock="x:Panel.Right" width="-130" />
+		<child id="Duration" width="60" align="right" />
+	</element>
+
+	<autoHide name="#LyricsPanel" xAnchor="#Left.Right" x="48" yAnchor="Panel.Top" y="40" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="0" fillColor="0,0,0" bg="0,0,0" allowPinning="true" resizePictures="false" disableHotPoint="true">
+		<element type="Block" xAnchor="#Left.Right" x="48" yAnchor="Panel.Top" y="40" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="0" bg="0,0,0" />
+		<element type="Text" xAnchor="#Left.Right" x="64" yAnchor="Panel.Top" y="50" width="160" font="Segoe UI Semibold" style="Regular" size="15" fg="237,237,237">Lyrics</element>
+		<element type="Text" xAnchor="Panel.Right" x="-128" yAnchor="Panel.Top" y="54" width="100" font="Segoe UI" style="Regular" size="11" fg="168,168,168" mouseOverFg="242,139,122" onClick="OpenAutoHidePanel:#LyricsPanel">Next up</element>
+		<element type="Lyrics" xAnchor="#Left.Right" x="64" yAnchor="Panel.Top" y="100" widthDock="x:Panel.Right" width="-48" heightDock="y:Panel.Bottom" height="-40" font="Segoe UI Semibold" style="Regular" align="Left" size="18" fg="120,120,120" fg2="237,237,237" />
+	</autoHide>
+</root>

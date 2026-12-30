@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<settings enableScaling="true" />
+	<!-- Plainsong small window: words only. Click the song to pause or play -->
+	<element type="Block" x="0" y="0" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="0" bg="0,0,0" />
+	<element name="#Title" type="Field" id="Title" xAnchor="Panel.Left" x="24" yAnchor="Panel.Top" y="24" widthDock="x:Panel.Right" width="-24" multiLine="false" font="Segoe UI Semibold" style="Regular" size="20" fg="237,237,237" mouseOverFg="255,255,255" onClick="PlayPause" />
+	<element name="#Artist" type="Field" id="Artist" xAnchor="Panel.Left" x="26" yAnchor="#Title.Bottom" y="2" widthDock="x:Panel.Right" width="-24" multiLine="false" font="Segoe UI" style="Regular" size="11" fg="168,168,168" />
+	<element type="ProgressBar" xAnchor="Panel.Left" x="28" yAnchor="#Artist.Bottom" y="18" widthDock="x:Panel.Right" width="-28" height="3" bg="48,48,48" fg="242,139,122" />
+</root>

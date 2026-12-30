@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<settings enableScaling="true" />
+	<!-- Plainsong small window: cover -->
+	<element type="Block" x="0" y="0" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="0" bg="0,0,0" />
+	<element type="AlbumCover" xAnchor="Panel.Left" x="0" yAnchor="Panel.Top" y="0" align="Top.Left" widthDock="x:Panel.Right" width="0" heightDock="y:Panel.Bottom" height="-124" min="80" max="900" brightness="1.0" />
+	<element type="ProgressBar" xAnchor="Panel.Left" x="0" yAnchor="Panel.Bottom" y="-122" widthDock="x:Panel.Right" width="0" height="3" bg="48,48,48" fg="242,139,122" />
+	<element type="Field" id="Title" xAnchor="Panel.Left" x="14" yAnchor="Panel.Bottom" y="-108" widthDock="x:Panel.Right" width="-14" multiLine="false" font="Segoe UI Semibold" style="Regular" size="11" fg="237,237,237" />
+	<element type="Field" id="Artist" xAnchor="Panel.Left" x="14" yAnchor="Panel.Bottom" y="-82" widthDock="x:Panel.Right" width="-14" multiLine="false" font="Segoe UI" style="Regular" size="10" fg="168,168,168" />
+	<element type="Text" xAnchor="Panel.50" x="-80" yAnchor="Panel.Bottom" y="-46" width="40" align="center" font="Segoe MDL2 Assets" style="Regular" size="13" fg="168,168,168" mouseOverFg="255,255,255" onClick="PlayPrevious">&#xE100;</element>
+	<element type="Text" xAnchor="Panel.50" x="-20" yAnchor="Panel.Bottom" y="-46" width="40" align="center" font="Segoe MDL2 Assets" style="Regular" size="13" fg="237,237,237" mouseOverFg="255,255,255" onClick="PlayPause" visibleTrigger="Playing">&#xE103;</element>
+	<element type="Text" xAnchor="Panel.50" x="-20" yAnchor="Panel.Bottom" y="-46" width="40" align="center" font="Segoe MDL2 Assets" style="Regular" size="13" fg="237,237,237" mouseOverFg="255,255,255" onClick="PlayPause" visibleTrigger="NotPlaying">&#xE102;</element>
+	<element type="Text" xAnchor="Panel.50" x="40" yAnchor="Panel.Bottom" y="-46" width="40" align="center" font="Segoe MDL2 Assets" style="Regular" size="13" fg="168,168,168" mouseOverFg="255,255,255" onClick="PlayNext">&#xE101;</element>
+</root>

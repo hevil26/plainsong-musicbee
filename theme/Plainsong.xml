@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plainsong 1.3 - a flat, quiet MusicBee skin. The accent marks only what is active or playing. Change the colours in <variables> to make it your own. -->
+<!--  Built on Cheetah DNA by hiccup. Thank you.  -->
+<!--  Please leave these comments in:  -->
+<!--  Cheetah DNA 0.91  -->
+<!--  Feel free to edit this skin and publish your results in any shape or form. It's one of the reasons for creating and sharing this skin  -->
+<!--  If you create and publish a bitmap (xmlc) skin using this skin as a template, please also add your xml file to the download, so others may benefit  -->
+<!--  Forum thread: https://getmusicbee.com/forum/index.php?topic=35418.msg193646#msg193646  -->
+<root>
+	<variables>
+		Window="0,0,0"
+		Night="0,0,0"
+		Side="0,0,0"
+		Raised="24,24,24"
+		Hover="36,36,36"
+		Line="48,48,48"
+		Text="237,237,237"
+		Soft="168,168,168"
+		Dim="132,132,132"
+		Accent="242,139,122"
+		OnLight="0,0,0"
+		Warn="255,140,110"
+	</variables>
+
+	<colours id="Default">
+		<element id="TitlebarActiveForeColour" bg="Text" />
+		<element id="TitlebarInactiveForeColour" bg="Dim" />
+		<element id="ApplicationBackColour" bg="Night" />
+		<element id="WindowBackColour" bg="Window" />
+		<element id="MenuButton.Default" bg="Night" bg2="Night" fg="Text" bdr="Night" />
+		<element id="MenuIcon" fg="Text" />
+		<element id="HeaderBar" bg="Night" bg2="Night" fg="Soft" bdr="Night" />
+		<element id="Menu.CommandButton.Selected" bg="Hover" fg="Text" bdr="Hover" />
+		<element id="Menu.DropDown.Default" bg="Raised" fg="Text" bdr="Line" />
+		<element id="Menu.DropDown.Highlight" bg="Hover" bdr="Hover" />
+		<element id="Menu.DropDown.Disabled" fg="Dim" />
+		<element id="Menu.DropDown.HighlightText" fg="Text" />
+		<element id="Menu.DropDownCheckBox.Default" bg="Hover" />
+		<element id="Menu.DropDownCheckBox.Highlight" bg="Hover" />
+		<element id="Menu.DropDownCheckBoxBorder.Default" bdr="Hover" />
+		<element id="Menu.DropDownCheckBoxBorder.Highlight" bdr="Hover" />
+		<element id="Menu.DropDownCheckBoxImage" fg="Accent" />
+		<element id="Menu.DropDownMargin" bg="Raised" />
+		<element id="Menu.DropDownSeparator" bg="Line" />
+		<element id="Menu.ParentItem.Highlight" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="Menu.ParentItem.Pressed" bg="Raised" fg="Soft" />
+		<element id="MenuBar.Default" bg="Night" fg="Soft" />
+		<element id="MenuBarSeparator" bg="Night" />
+		<element id="Menu.Header" bg="Raised" fg="Soft" />
+		<element id="LibraryFilterTick" fg="Accent" />
+		<element id="CaptionBar.HeaderControl.Default" fg="Soft" />
+		<element id="CaptionBar.HeaderControl.Disabled" fg="Dim" />
+		<element id="CaptionBar.CommandButtonOverride" bg="Raised" fg="Soft" />
+		<element id="CaptionBar.CommandIconOverride" fg="Soft" />
+		<element id="CaptionBar.SearchBox.Default" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="CaptionBar.SearchBox.Lowlight" fg="Soft" />
+		<element id="CaptionBar.SearchBox.NotActivated" bg="Raised" bdr="Raised" />
+		<element id="PreferencesPanel.Default" bg="Window" bdr="Window" />
+		<element id="InlineMenuBar.Default" fg="Soft" />
+		<element id="InlineMenu.ParentItem.Highlight" bg="Raised" fg="Soft" bdr="Raised" />
+		<element id="InlineMenu.ParentItem.Pressed" bg="Raised" fg="Soft" />
+		<element id="TagEditorPanel.Header" bg="Window" fg="Text" />
+		<element id="TagEditorPanel.MenuLine" bg="Side" />
+		<element id="TagEditorPanel.FaintLine" bg="Line" />
+		<element id="TagEditorWindowBackground" bg="Window" />
+		<element id="VerticalTagEditor" bg="Window" fg="Text" />
+		<element id="InputPanel.Default" bg="Window" fg="Text" bdr="Window" />
+		<element id="InputPanel.Highlight" fg="Text" />
+		<element id="AzBar.Default" fg="Soft" />
+		<element id="AzBar.Lowlight" fg="Dim" />
+		<element id="Content[AlbumAndTracks].Header" fg="Text" />
+		<element id="Content[AlbumAndTracks].SubHeader" fg="Soft" />
+		<element id="Content[AlbumAndTracks].ArtistSplitterLine" bg="Raised" bg2="Raised" />
+		<element id="Content[AlbumAndTracks].ArtistSplitterLineLR" bg="Raised" bg2="Raised" />
+		<element id="Content[AlbumAndTracks].ArtworkText" fg="Text" />
+		<element id="Content[AlbumAndTracks].ItemSeparatorLine" fg="Window" />
+		<element id="Content[AlbumAndTracks].GridHeaderSplitterLine" bg="Line" />
+		<element id="Content[AlbumAndTracks].GridTrackSplitterLine" bg="Window" />
+		<element id="Content[Artwork].GroupingHeader" fg="Text" />
+		<element id="Content[Artwork].SplitterLine" bg="Raised" bg2="Raised" />
+		<element id="Content[Artwork].Body.Default" bg="Window" fg="Soft" />
+		<element id="Content[Artwork].Body.Highlight" bg="Raised" />
+		<element id="Content[Artwork].Body.Lowlight" bg="Raised" />
+		<element id="Content[Artwork].ArtworkText" bg="Window" fg="Text" />
+		<element id="Content[Artwork].HeaderControl.Default" bg="Soft" bg2="Soft" fg="Line" bdr="Window" />
+		<element id="Content[Artwork].ScrollBar" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="Content[Artwork].ScrollBarThumb" bg="Window" bg2="Window" fg="Line" bdr="Window" />
+		<element id="Content[Artwork].ScrollBarBackground" bg="Window" bg2="Window" />
+		<element id="Content[Artwork].ScrollBar.Lowlight" bg="Line" bdr="Window" />
+		<element id="Content[Artwork].Expanded" bg="Line" fg="Text" fg2="Text" />
+		<element id="Content[Artwork].Expanded.Highlight" bg="Window" fg="Soft" />
+		<element id="Content[Artwork].Expanded.Lowlight" bg="Window" fg="Text" />
+		<element id="Content[TrackDetail].Body.Default" bg="Window" fg="Text" bdr="Night" />
+		<element id="Content[TrackDetail].ListAlternating.Default" bg="Window" fg="Text" />
+		<element id="Content[TrackDetail].Body.Highlight" bg="Hover" fg="Text" bdr="Hover" />
+		<element id="Content[TrackDetail].Body.Lowlight" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="Content[TrackDetail].Body.Disabled" fg="Dim" />
+		<element id="Content[TrackDetail].ListAlternating.Disabled" fg="Dim" />
+		<element id="Content[TrackDetail].Body.ListHeader" bg="Window" bg2="Window" fg="Soft" bdr="Window" />
+		<element id="Content[TrackDetail].ItemSeparatorLine" fg="Window" />
+		<element id="Content[TrackDetail].Header" fg="Text" />
+		<element id="Content[TrackDetail].HeaderLine" bg="Raised" bg2="Raised" />
+		<element id="Controls.AlbumThumb" fg="Line" />
+		<element id="Controls.GenreThumb" fg="Line" />
+		<element id="Controls.ArtworkFrame" bdr="0,20,200,20" />
+		<element id="Controls.Button.Default" bg="Hover" bg2="Hover" fg="Text" bdr="Hover" />
+		<element id="Controls.Button.Highlight" bg="Text" bg2="Text" fg="OnLight" bdr="Text" />
+		<element id="Controls.Button.Disabled" bg="Side" fg="Dim" bdr="Side" />
+		<element id="Controls.Arrow.Default" fg="Text" />
+		<element id="Controls.Arrow.Highlight" fg="Soft" />
+		<element id="Controls.Counter" bg="Accent" fg="OnLight" />
+		<element id="Controls.DropdownButton.Default" bg="Raised" bg2="Raised" fg="Soft" bdr="Raised" />
+		<element id="Controls.DropdownButton.Disabled" bg="Side" bg2="Side" fg="Dim" bdr="Side" />
+		<element id="Controls.FaintLine" bg="Line" />
+		<element id="Controls.PanelLayoutArea" bg="Side" />
+		<element id="Controls.DropAreaIndicator" fg="Accent" />
+		<element id="Controls.DropRowIndicator" fg="Accent" />
+		<element id="Controls.LargeTickBoxFill" bg="Raised" bdr="Line" />
+		<element id="Controls.SubscriptionCounter" bg="Accent" fg="OnLight" />
+		<element id="Controls.EpisodeNotPlayed" bg="Accent" />
+		<element id="Controls.EpisodeDownloading" fg="Accent" />
+		<element id="Controls.InputControl.Default" bg="Raised" fg="Text" bdr="Line" />
+		<element id="Controls.InputControl.Highlight" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="Controls.InputControl.Disabled" bg="Side" fg="Dim" bdr="Window" />
+		<element id="Controls.InputControl.Lowlight" bg="Side" fg="Soft" bdr="Raised" />
+		<element id="Controls.InputControl.Modified" fg="Warn" />
+		<element id="Controls.ListHeader" bg="Window" bg2="Window" fg="Text" />
+		<element id="Controls.RadioButton.Default" bg="Accent" />
+		<element id="Controls.RadioButton.Disabled" bg="Dim" />
+		<element id="Controls.ScrollBarBackground.Default" bg="Window" bg2="Window" />
+		<element id="Controls.ScrollBar.Lowlight" bg="Line" />
+		<element id="Controls.ScrollBar.Default" bg="Soft" bg2="Soft" />
+		<element id="Controls.ScrollBarThumb.Default" bg="Window" bg2="Window" fg="Line" bdr="Window" />
+		<element id="Controls.SearchBox.Default" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="Controls.SearchBox.Lowlight" bg="Window" fg="Soft" />
+		<element id="Controls.SearchBoxSplitter" bg="Soft" />
+		<element id="Panel.SearchBox.NotActivated" bg="Raised" bg2="Raised" bdr="Raised" />
+		<element id="Panel.SearchBox" bdr="Raised" />
+		<element id="Controls.FindButton.Default" bg="Window" fg="Text" />
+		<element id="Controls.SliderButton.Default" bg="Accent" bdr="Window" />
+		<element id="Controls.SliderButton.Disabled" bg="Dim" bdr="Window" />
+		<element id="Controls.SliderBar.Default" fg="Line" />
+		<element id="Controls.SliderBar.Disabled" fg="Side" />
+		<element id="Controls.StarRating.Default" bg="Raised" fg="Soft" fg2="Line" bdr="Window" />
+		<element id="Controls.TabHeader.Default" bg="Window" fg="Soft" bdr="Window" />
+		<element id="Controls.TabHeader.Highlight" bg="Raised" fg="Text" />
+		<element id="Controls.TabHeader.Lowlight" bg="Raised" />
+		<element id="Controls.TabHeader.Inactive" bdr="Window" />
+		<element id="Controls.VerticalMenu.Default" bg="Side" fg="Soft" bdr="Side" />
+		<element id="Controls.VerticalMenu.Highlight" bg="Side" fg="Accent" />
+		<element id="Controls.VerticalMenu.Lowlight" bg="Raised" fg="Text" />
+		<element id="Controls.DropdownButton.Highlight" bg="Raised" bg2="Raised" fg="Text" bdr="Window" />
+		<element id="Controls.CheckBoxInList" bg="Side" bdr="Dim" />
+		<element id="Toolbar.Background" bg="Window" />
+		<element id="Toolbar.Body" bg="Window" />
+		<element id="Toolbar.MenuTextOverride" fg="Text" />
+		<element id="FilterPanel.ListHeader" bg="Side" bg2="Side" fg="Soft" bdr="Side" />
+		<element id="FilterPanel.Default" bg="Side" fg="Text" fg2="Soft" bdr="Side" />
+		<element id="FilterPanel.ListAlternating.Default" bg="Side" fg="Text" fg2="Soft" />
+		<element id="FilterPanel.Highlight" bg="Hover" fg="Text" fg2="Soft" bdr="Hover" />
+		<element id="FilterPanel.Lowlight" bg="Raised" fg="Text" fg2="Soft" bdr="Raised" />
+		<element id="FilterPanel.ScrollBar" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="FilterPanel.ScrollBarThumb" bg="Side" bg2="Side" fg="Line" bdr="Side" />
+		<element id="FilterPanel.ScrollBarBackground" bg="Side" bg2="Side" />
+		<element id="FilterPanel.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="ColumnBrowser.ListHeader" bg="Window" bg2="Window" fg="Soft" bdr="Window" />
+		<element id="ColumnBrowser.Default" bg="Window" fg="Text" />
+		<element id="ColumnBrowser.ListAlternating.Default" bg="Window" fg="Text" />
+		<element id="ColumnBrowser.Highlight" bg="Hover" fg="Text" bdr="Hover" />
+		<element id="ColumnBrowser.Lowlight" bg="Raised" fg="Text" fg2="Window" bdr="Raised" />
+		<element id="ColumnBrowser.ScrollBar" bg="Soft" bg2="Soft" bdr="Window" />
+		<element id="ColumnBrowser.ScrollBarThumb" bg="Window" bg2="Window" fg="Line" bdr="Window" />
+		<element id="ColumnBrowser.ScrollBarBackground" bg="Window" bg2="Window" />
+		<element id="ColumnBrowser.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="ColumnBrowser.BottomBorderLine" bdr="Raised" />
+		<element id="Panel.CommandButtonOverride" bg="Raised" fg="Text" />
+		<element id="Panel.CommandIconOverride" fg="Soft" />
+		<element id="Panel.Body.Default" bg="Side" fg="Soft" bdr="Side" />
+		<element id="Panel.Body.Highlight" bg="Side" fg="Accent" bdr="Side" />
+		<element id="Panel.Body.Lowlight" bg="Raised" fg="Accent" bdr="Raised" />
+		<element id="Panel.Header.Default" bg="Window" fg="Text" />
+		<element id="Panel.HeaderButtonOverride.Default" fg="Soft" />
+		<element id="Panel.HeaderButtonOverride.Highlight" bg="Hover" fg="Text" />
+		<element id="Panel.HeaderButtonOverride.Disabled" fg="Dim" />
+		<element id="Panel.HeaderControl.Default" fg="Soft" bdr="Window" />
+		<element id="Panel.HeaderControl.Highlight" bg="Raised" bg2="Raised" fg="Text" bdr="Raised" />
+		<element id="Panel.ChildBody.Default" bg="Side" fg="Text" />
+		<element id="Panel.ChildBody.Highlight" bg="Hover" fg="Text" bdr="Hover" />
+		<element id="Panel.ChildBody.Lowlight" bg="Raised" fg="Text" bdr="Raised" />
+		<element id="Panel.ChildBody.ScrollBar" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="Panel.ChildBody.ScrollBarThumb" bg="Side" bg2="Side" fg="Line" bdr="Side" />
+		<element id="Panel.ChildBody.ScrollBarBackground" bg="Side" bg2="Side" />
+		<element id="Panel.ChildBody.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="Panel.ChildHeader.Default" bg="Side" bg2="Side" fg="Text" bdr="Side" />
+		<element id="Panel.TabButton.Default" bg="Raised" bg2="Raised" fg="Soft" />
+		<element id="Content[ArtistProfile]" bg="Window" />
+		<element id="Panel.NotLovedIcon.Highlight" fg="Accent" fg2="Raised" />
+		<element id="Panel.NotLovedIcon.Lowlight" fg2="Raised" />
+		<element id="Panel.LovedIcon.Highlight" fg="Window" fg2="Window" />
+		<element id="Panel.LovedIcon.Lowlight" fg="Window" />
+		<element id="Panel.ScrollBar.Default" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="Panel.ScrollBarBackground.Default" bg="Window" bg2="Window" />
+		<element id="Panel.ScrollBarThumb.Default" bg="Window" bg2="Window" fg="Line" bdr="Window" />
+		<element id="Panel.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="Panel.SectionHeader.Default" bg="Side" bg2="Side" fg="Text" />
+		<element id="Panel.StarRating.Default" fg="Soft" fg2="Line" />
+		<element id="Panel.StarRating.Highlight" fg="Soft" fg2="Line" />
+		<element id="Panel.StarRating.Lowlight" fg="Soft" fg2="Line" />
+		<element id="Panel.StatusBar.Default" bg="Night" bg2="Night" fg="Dim" bdr="Night" />
+		<element id="Panel.StatusBarControl.Default" fg="Dim" />
+		<element id="Panel.StatusBarInPanel.Default" bg="Night" bg2="Night" fg="Dim" bdr="Night" />
+		<element id="Panel.StatusBarControlInPanel.Default" fg="Dim" />
+		<element id="Panel.StatusBarBelowPlayer.Default" bg="Night" bg2="Night" fg="Dim" bdr="Night" />
+		<element id="Panel.StatusBarControlBelowPlayer.Default" fg="Dim" />
+		<element id="Panel.SubHeader.Default" bg="Window" />
+		<element id="Panel.TabSelector.Highlight" bg="Window" bg2="Window" fg="Text" bdr="Text" />
+		<element id="Panel.TabSelector.Default" fg="Soft" bdr="Raised" />
+		<element id="Panel.TabSelector.Lowlight" bg="Raised" bg2="Raised" fg="Text" bdr="Raised" />
+		<element id="ElementPanel.Default" bg="Side" fg="Text" />
+		<element id="ElementPanel.ScrollBar" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="ElementPanel.ScrollBarThumb" bg="Side" bg2="Side" fg="Line" bdr="Side" />
+		<element id="ElementPanel.ScrollBarBackground" bg="Side" bg2="Side" />
+		<element id="ElementPanel.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="LeftNavigator.ScrollBarBackground" bg="Side" bg2="Side" />
+		<element id="LeftNavigator.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="LeftNavigator.ScrollBar" bg="Soft" bg2="Soft" bdr="Window" />
+		<element id="LeftNavigator.ScrollBarThumb" bg="Side" bg2="Side" fg="Line" bdr="Side" />
+		<element id="RadioAndAutoDjPanel" bg="Raised" fg="Soft" />
+		<element id="TabsBar.Tab.Default" bg="Night" fg="Soft" bdr="Night" />
+		<element id="TabsBar.Background" bg="Night" bg2="Night" />
+		<element id="TabsBar.AltBackground" bg="Night" bg2="Night" />
+		<element id="TabsBar.Tab.Highlight" bg="Window" bg2="Window" fg="Accent" bdr="Window" />
+		<element id="TabsBar.BorderLine" bdr="Night" />
+		<element id="TabsBar.Tab.Separator" bg="Night" />
+		<element id="TabsBar.TabInCaptionBar.Default" bg="Night" bg2="Night" fg="Soft" bdr="0,0,0,0" />
+		<element id="TabsBar.TabInCaptionBar.Highlight" bg="Window" bg2="Window" fg="Accent" bdr="Window" />
+		<element id="TabsBar.TabInCaptionBar.Separator" bg="Night" />
+		<element id="TabsBar.TabInCaptionBar.BorderLine" bdr="Night" />
+		<element id="TabsBar.TabInCaptionBarAddButton.Default" bg="Window" fg="Soft" />
+		<element id="TabsBar.TabInCaptionBarTop.Default" bg="Night" bg2="Night" fg="Soft" bdr="0,0,0,0" />
+		<element id="TabsBar.TabInCaptionBarTop.Highlight" bg="Window" bg2="Window" fg="Accent" bdr="Window" />
+		<element id="TabsBar.TabInCaptionBarTop.Separator" bg="Night" />
+		<element id="TabsBar.TabInCaptionBarTop.BorderLine" bdr="Night" />
+		<element id="TabsBar.TabInCaptionBarTopAddButton.Default" bg="Window" fg="Soft" />
+		<element id="TabsBar.TabInCaptionBarBlended.Default" bg="Night" fg="Soft" />
+		<element id="TabsBar.TabInCaptionBarBlended.Highlight" bg="Window" bg2="Window" fg="Accent" />
+		<element id="TabsBar.TabInCaptionBarBlended.BorderLine" bdr="0,217,89,87" />
+		<element id="TabsBar.TabInCaptionBarBlended.Separator" bg="Line" />
+		<element id="TabsBar.TabInCaptionBarBlended.AddButton" bg="Window" fg="Soft" />
+		<element id="TabsBar.TabBlended.Highlight" bg="Window" bg2="Window" fg="Accent" />
+		<element id="TabsBar.TabBlended.Separator" bg="Line" />
+		<element id="TabsBar.TabBlended.BorderLine" bdr="Night" />
+		<element id="Player.StarRating.Default" fg="Soft" />
+		<element id="Player.StarRating.Lowlight" fg="Line" />
+		<element id="Player.SpectrumVisualiser" bg="Window" bg2="Window" fg="Accent" fg2="Accent" bdr="Line" />
+		<element id="Player.SpectrumVisualiserFill" fg="Window" />
+		<element id="Player.Wavebar" bg="Window" fg="Accent" fg2="Line" />
+		<element id="Player.Wavebar.Inner" fg="Accent" fg2="Line" />
+		<element id="VolumeVisualiser" bg="Window" fg="Accent" fg2="Accent" />
+		<element id="VolumeVisualiserBar" fg="Window" />
+		<element id="VolumeVisualiserText" fg="Soft" />
+		<element id="PlayerFlat.Background" bg="Night" bg2="Night" />
+		<element id="PlayerFlat.DisplayPanel" bg="Night" fg="Text" fg2="Soft" />
+		<element id="PlayerFlat.ProgressBar" bg="Line" fg="Accent" bdr="Line" />
+		<element id="PlayerFlat.ProgressBarMiddle" bg="Line" />
+		<element id="PlayerFlat.ProgressButton" fg="Text" />
+		<element id="PlayerFlat.Control.Default" fg="Soft" />
+		<element id="PlayerFlat.Control.Highlight" fg="Text" />
+		<element id="PlayerFlat.Control.Disabled" fg="Hover" />
+		<element id="PlayerFlat.TrackPosition" fg="Soft" />
+		<element id="PlayerFlat.VolumeSlideBar" fg="Soft" />
+		<element id="PlayerFlat.VolumeSliderButton" fg="Text" />
+		<element id="PlayerFlat.VolumeIcon" fg="Text" />
+		<element id="PlayerFlat.SpectrumDefault" bg="Night" />
+		<element id="PlayerFlat.SpectrumDead" bg="Line" />
+		<element id="PlayerFlat.SpectrumLow" bg="Accent" />
+		<element id="PlayerFlat.SpectrumMedium" bg="Accent" />
+		<element id="PlayerFlat.SpectrumHigh" bg="Accent" />
+		<element id="PlayerFlat.Wavebar" fg="Accent" fg2="Line" />
+		<element id="PlayerFlat.Wavebar.Inner" fg="Accent" fg2="Line" />
+		<element id="PlayerFlat.StarRating.Default" fg="Soft" />
+		<element id="PlayerFlat.StarRating.Lowlight" fg="Line" />
+		<element id="PlayerFlat.NotLovedIcon" fg="Dim" />
+		<element id="Compact.Player.Background" bg="Window" fg="Text" />
+		<element id="Compact.Player.ProgressBar" bg="Line" fg="Accent" />
+		<element id="Compact.Player.ProgressButton" fg="Text" />
+		<element id="Compact.Player.Control.Default" fg="Soft" />
+		<element id="Compact.Player.Control.Disabled" fg="Line" />
+		<element id="Compact.Player.Control.Highlight" fg="Text" />
+		<element id="Compact.Player.Volume" bg="Line" fg="Accent" />
+		<element id="Compact.Player.Wavebar" fg="Accent" fg2="Line" />
+		<element id="Compact.Player.Wavebar.Inner" fg="Accent" fg2="Line" />
+		<element id="PlayerSidebar.Background" bg="Window" fg="Text" />
+		<element id="PlayerSidebar.Control.Default" fg="Soft" />
+		<element id="PlayerSidebar.Control.Highlight" fg="Text" />
+		<element id="PlayerSidebar.Control.Disabled" fg="Hover" />
+		<element id="PlayerSidebar.ProgressBar" bg="Line" fg="Accent" bdr="Line" />
+		<element id="PlayerSidebar.ProgressButton" fg="Text" />
+		<element id="PlayerSidebar.TrackPosition" fg="Soft" />
+		<element id="PlayerMini.Background" bg="Window" bg2="Window" fg="Text" />
+		<element id="PlayerMini.Control.Default" fg="Soft" />
+		<element id="PlayerMini.Control.Disabled" fg="Hover" />
+		<element id="PlayerMini.Control.Highlight" fg="Text" />
+		<element id="PlayerMini.ProgressBar" bg="Line" fg="Accent" />
+		<element id="PlayerMini.ProgressButton" fg="Text" />
+		<element id="PlayerMini.Spectrum" fg="Accent" />
+		<element id="NowPlayingList[TrackDetail].ListHeader" bg="Window" bg2="Window" fg="Soft" bdr="Window" />
+		<element id="NowPlayingList[TrackDetail].Default" bg="Side" fg="Text" fg2="Soft" bdr="Side" />
+		<element id="NowPlayingList[TrackDetail].ListAlternating.Default" bg="Side" fg="Text" fg2="Soft" />
+		<element id="NowPlayingList[TrackDetail].Highlight" bg="Hover" fg="Text" fg2="Soft" bdr="Hover" />
+		<element id="NowPlayingList[TrackDetail].Lowlight" bg="Raised" fg="Text" fg2="Soft" bdr="Raised" />
+		<element id="NowPlayingList[TrackDetail].Disabled" fg="Dim" />
+		<element id="NowPlayingList[TrackDetail].ListAlternating.Disabled" fg="Dim" />
+		<element id="NowPlayingList[TrackDetail].ItemSeparatorLine" fg="Side" />
+		<element id="NowPlayingList.ScrollBar" bg="Soft" bg2="Soft" bdr="Soft" />
+		<element id="NowPlayingList.ScrollBarThumb" bg="Side" bg2="Side" fg="Line" bdr="Side" />
+		<element id="NowPlayingList.ScrollBarBackground" bg="Side" bg2="Side" />
+		<element id="NowPlayingList.ScrollBar.Lowlight" bg="Line" bg2="Line" bdr="Window" />
+		<element id="NowPlayingList.SequenceInfo" bg="Raised" fg="Text" fg2="Line" bdr="Line" />
+		<element id="NowPlaying[AlbumAndTracks].AlbumSeparatorLine" bg="Raised" bg2="Raised" />
+		<element id="NowPlayingPopup.Body" bg="Night" bg2="Night" fg="Text" fg2="Text" bdr="Night" />
+		<element id="NowPlayingPopup.Border" bdr="Line" />
+		<element id="MusicExplorerHeader" bg="Window" bg2="Window" fg="Text" fg2="Text" />
+		<element id="MusicExplorerHeaderBar.Default" bg="Window" fg="Soft" />
+		<element id="MusicExplorerHeaderBar.Lowlight" fg="Soft" />
+		<element id="MusicExplorerHeaderBar.Highlight" fg="Text" />
+		<element id="MusicExplorerTopTracks" bg="Window" fg="Text" bdr="Line" />
+		<element id="IconColourOverride.Default" fg="Soft" />
+		<element id="CaptionBarIconColorOverride" fg="Soft" />
+		<element id="PlayingIconColourOverride.Default" fg="Accent" />
+		<element id="PlayingIconColourOverride.Highlight" fg="Accent" />
+		<element id="PausedIconColourOverride.Default" fg="Dim" />
+		<element id="PausedIconColourOverride.Highlight" fg="Soft" />
+		<element id="Content[NowPlaying].Body.Default" bg="Window" fg="Text" />
+		<element id="Content[Artwork].Header" bg="Window" fg="Soft" bdr="Window" />
+		<element id="FilterPanel.Disabled" fg="Dim" />
+	</colours>
+
+	<settings>
+		<element id="AllowCenteredTabInCaptionBar">true</element>
+		<element id="MainPanelMargin.Left">0</element>
+		<element id="MainPanelMargin.Right">0</element>
+		<element id="MainPanelMargin.Top">0</element>
+		<element id="MainPanelMargin.Bottom">0</element>
+		<element id="MenuButtonSharp">true</element>
+		<element id="PlayerInfoCentered">true</element>
+		<element id="ScrollBarMargin">2</element>
+		<element id="ScrollPanelMargin">6</element>
+		<element id="ScrollbarNoArrows">true</element>
+		<element id="ScrollBarHighlightMouseOverPanel">true</element>
+		<element id="ScrollBarSliderSquare">true</element>
+		<element id="PlayerAutoColor">false</element>
+		<element id="Content[NowPlaying].Body.Default.DisableAdjustment">true</element>
+		<element id="PlayerProgressFractions">false</element>
+		<element id="SlimIcons">true</element>
+		<element id="UseArtworkBorders">false</element>
+		<element id="UseModernMenuButton">true</element>
+		<element id="UseNativeButtonTheme">false</element>
+		<element id="WindowBorderWidth">0</element>
+		<element id="JukeboxCardBarWidth">4</element>
+	</settings>
+
+	<images id="Default">
+		<element id="FormBorderTop">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAcCAIAAAAvP0KbAAAADElEQVR42mNgoC8AAABwAAFT92nSAAAAAElFTkSuQmCC</element>
+		<element id="FormBorderTopLeft">iVBORw0KGgoAAAANSUhEUgAAAAUAAAAcCAIAAAAm1OLhAAAADklEQVR42mNgGAVDGQAAAcAAAb8Xq8EAAAAASUVORK5CYII=</element>
+		<element id="FormBorderTopRight">iVBORw0KGgoAAAANSUhEUgAAAAUAAAAcCAIAAAAm1OLhAAAADklEQVR42mNgGAVDGQAAAcAAAb8Xq8EAAAAASUVORK5CYII=</element>
+		<element id="FormBorderLeft">iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAIAAAB2XpiaAAAAC0lEQVR42mNgQAIAAA0AAaPi+BkAAAAASUVORK5CYII=</element>
+		<element id="FormBorderRight">iVBORw0KGgoAAAANSUhEUgAAAAQAAAABCAIAAAB2XpiaAAAAC0lEQVR42mNgQAIAAA0AAaPi+BkAAAAASUVORK5CYII=</element>
+		<element id="FormBorderBottom">iVBORw0KGgoAAAANSUhEUgAAAAEAAAAECAIAAADAusJtAAAAC0lEQVR42mNgQAUAABAAAaoZ+IIAAAAASUVORK5CYII=</element>
+		<element id="FormBorderBottomLeft">iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAADElEQVR42mNgIB0AAAA0AAFIo31vAAAAAElFTkSuQmCC</element>
+		<element id="FormBorderBottomRight">iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAADElEQVR42mNgIB0AAAA0AAFIo31vAAAAAElFTkSuQmCC</element>
+		<element id="FormMinimiseButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAAAUUlEQVR42mNgGAXUBowEpBmxK/j///9gcikjIyMPDw9Wx3758uXfv3+4NLLgMu7///+cnJzV1dU8PDx//vxBM7q1tfXVq1cQZXRy6QiP/REOAPzRIP3EfyoxAAAAAElFTkSuQmCC</element>
+		<element id="FormMinimiseHighlightButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAAAl0lEQVR42mOUkJBgoDZgYqABGDqGsuCXZoRidPD/PwWG/v737/9/BgZGBgZUU1iYmRjJM5SRkVGUm4uJkQHTWR9//Pzz7z8jSYYyMjL8+ftPgJNjfoi7AAfHn3//GFENSFiz487bD5wsLP+wBQQjnnTKyMgowMFONZfCYuP/66/fqBymDAwMrExM1I/9/wwMDP9HsylpAAC5TjKepMTS/AAAAABJRU5ErkJggg==</element>
+		<element id="FormMaximiseButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAAAwklEQVR42s2UwQqEMAxEnSYg5AP0bz0V9E/FkyDoodF2D8JSdLd2d2Exx9B5TJNpUSQLwMt+CKH4cyFtU0SI6ND33i/L4r3/DAoghCAiXdcRkarGcxCRpmn6vt+PneWccMrMRNS27TRNTz0Aa21ZlilhejqqOo7jPM9x0zmXVvHl9pkZQOz0XSRyoXt6dlx+jEwONCbmoK+dGmMO1/8Jum2biFhrnXMxq6oqVf0y/MaYuq7P6VHVYRjWdb3NM73Xh/IAs+1epkjRNbIAAAAASUVORK5CYII=</element>
+		<element id="FormMaximiseHighlightButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAABGklEQVR42qWUQU8CMRCF30w7xUWJhtMmJv4juZrg0R/ngejJi/9Er9yQA1F0g0vb8YAkhN12USZzavu+vLxOS2VZIl1E7euqGREssrUOsSknwDDT/6BEGBYnYnhv3UddftdBlf4EJcI6xGG/eLy9FmNqH3mHfObk5v7pZb7oi41tQSSdqsIyiTF3D89vn5VY3sgJmIxHhYimc+3MNMy+qtmycsIaoQADK+/zqg4oETlmZ9kZVv6FMtFRUAAKqG4bUHQXHwRt9LFOedsbHB9gxGaGNEQ9dTIZj1be7+Z4eT6oQ6B0spR6pgoYoquLQSGyt1X7MH3/qH1MYdNOgaD6Ol+ExjwyoWdMxmn2mQKFtB+I2R+l46Ly4lT9AK7uce7WdGtAAAAAAElFTkSuQmCC</element>
+		<element id="FormRestoreButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAABFUlEQVR42s1Uy4qEMBC0k4AY8aj+od/gRS+K4s1/8K+8i/gAQYkHE+05CLLMjDq7h92tY0Gqq7urA9oHAIBXEhG13wR8YpBzzhj7anDbtnmet237tugOXdezLAMApRQAUEr3MmEY1nUNAK9zYBc2TdMkhFiWZRhGnufTNCGiEAIR4zjWdf3sLXsrh4iGYSRJQindDXqet5NBEPR9L6W8aO7UKWOMUpqm6TiOiEgIAYAoikzT7Pv+bR7uRTVNk1IOwyCEOJhlWQDgWvFG9FjLsQ0A8H1fCGHb9sUE2G3sn6wVRVFVlVKqaZqzEzgVXdeVcx7H8d7yTjqOU5Zl13U/DD8hxHXdp9xIKdu2VUr91zP9y3/kwAOJdokyhT74qwAAAABJRU5ErkJggg==</element>
+		<element id="FormRestoreHighlightButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAABjElEQVR42p1Tu44TQRCs6p7Z9Zo1ICMkCyF+hPyyc0JwEiYj5ysI+AdyCCxHXEKCyAkIkBAiBAnJxpK5l7HXM9MEFiceu3u+a03UM12qqeriYDDARUXWNM0a3zvsUJuY/kEgoCK8AigJGEj2i45X3UIYDEBIdrKuohkvCxpSqkK61S0mj4ZCViGKUCkkyswfvDz89H3R9S79J4RrodnvdMxwu+yWWfbk1Zv52U8RHq3Wlmw8GhbeW4OurhZuE1O/W0xG+141xETi6d59Myvz7ODF4efFooqx5Yv1TM3ghF718eT19HSpIkIqMB7t9/JMSCEvDfrb9Dg7W85Ol7nTaCbAahMIbM8VQUk6ESeiIrKVj3z+YO94tb5zvaxiZAPfC/b0nJcBAgB49vbdx9lcyC8/jnPVVOeVa7I+JruW+fHD4SqEcwXv3ui9/zb9MJ2XmfeiTcKyNqYGKHnvZq/w/s9+FeLXo5NNjCRTc07ZlH0DqhDj35NC5Kpku08tyw8Uvua2heBORu0yX1u/ANO4nB/F5xusAAAAAElFTkSuQmCC</element>
+		<element id="FormCloseButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAAA9ElEQVR42q1TMQqEMBBMdsHSUsgHbCwtohZ2KYxapwv+TxALOzXEB+kbrgjIccfJXbwpB3aYnZ1FcglK6TsJAOQmXnT/oMgYe9Z1inEch2Ho6Y4xNo5j0zSEEEREREII53xZlrIsfVwDAAC0bbuuq5TSkZzzeZ611pRSzxycXynltm1CiDRNjTFa608H/BZuZSFE3/fDMCilTvJqy2+k931HxCAIjuO4e3qXGufcGKOUEkJYa12+noG6sSzL3GUcWde1MaaqKh/ds1LTNHVd91wpKaW1tigKT7+ImCTJe/nzPI+i6FYHXiZvleni0wHgD9K/4gHHNzxOR/WcDgAAAABJRU5ErkJggg==</element>
+		<element id="FormCloseHighlightButton">iVBORw0KGgoAAAANSUhEUgAAABwAAAAPCAIAAAB4LTj2AAAB5ElEQVR42qWTz2tTQRDHd2Y3m9rXJo0RDaKFNAi5WEREBf0LBLX+uHrpVahiPOit0mINelCQoJiAOQSt+E8I1YN4EUE8lGKMqdCXtJLY9/o2+3Y8RBTSvFeCcxoGvh92v98ZWDp9jIUUIjOmZwaIRMSIAkUstMyWywB6iHpzk7TumQ8AtTKHjPL+6oFz3W4ljp+QySRpPSAUwChv14Hxo5XXB69MdzbWgXMQQjUbe8+cO1woJU6e8l0HOO+r5tPj+/tjRUQ1baO89NXrpDsb794ax0mdv5idz9dfVmrlIh+2ttvdLRH4cyKU0eqTx8z30zM5o5Rnr2Xn8/XFyvLCHRGLh5gmwhwlksk930pPjVKZ3C0GUHteXHn0IDKW+K/0uxGphv2naTZIa4YYQtzhpYCoGnZq6lJ2Ll8rl5S9lrl5GyOy+qwgdycpwNAwKCD6jpOaupydu1dfrKw8vE/aRxlNz9wgou/lohiNBXED0gcwnjc8kZksFFdfvVi+OxuJj3HLWl96Q53OxLXc1o/V9qePfGiorw8QeKZEIERs8sjPD+8BsesjIOp2a9/ZC7++fHarX0HKAaGMMSLfdblldft/Z9puoYwGEXdaKQAxMtJjHBkjRuNEJmQBRPhG9Y2CjB+u+g2b3+CQKG8XuAAAAABJRU5ErkJggg==</element>
+		<element id="LastFmLove">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACI0lEQVR42o2TTWtTURCG35k5NzdN07QpgruCP8Af4saF0C7EdaDgF6JtWoTDRVrTdCXVRUHoPsE/ILhx5SK4qoHu3LqxqU1v79c54yKkpo1in+U7c2aG98wAV1CAVJWmdFVSYEo3l5I6HaGVFQciqLU8GSMifylnusOoemd5WbTTmp+KH9gFtXbc8GISAgC1limK/Emr+bgcBqtOURfhwyzLnkJESyJvCuduG+KT1Ln3tedb7fEbGo802N18OF+r7mXxOQrvUSmXcRqfHwPAXGWmHicJhBhhtYLTwenL2tr2lnY6QgrQN2uDpWp+FAaylGSFB5Goqg9EBABy5xwRMaAuFENpURwnZ6VbN6NoaAjQnzPJDCkv5IUnAmTkGUnhnAIAE8noh0gy5wDQXLUS1wAMWa3lxebOiQcOZ8sheaibcJ6IiCacdnPlkEA4qvS+/1BrmdHvkwIkhp6kRT4ITWC8qp/eD/VGRDLnYgd6RN2uQ79PTN2ug7VUfbb9dZikd4hwVhIhxZ8iXlUNM4xwHqf53cUXW5/VWqZu1zEAUBR5tdbcaLa/JHl+j5m9MMPrCMPsS8ZwnKX36+uvP6m1hqLIA8DFtlEUFb1GI1hYa308S5MHZROwYXJMVMyGJRmeZ4362s6H3n4joCgq8C96+40AAAbtjVXdi1TfvdLBTnMdAHqNUey/jFd20N5o/drdfDupXZvJY7JXDuv6RVT/etqT/AZ4khTRCifVEAAAAABJRU5ErkJggg==</element>
+		<element id="LastFmLoveSelected">iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB2ElEQVR42p1Tu47TQBQ9d8Yjb9AmrFYrrSskavgAvoGSCtFTIPHooKBIywfwFckvhJ5iSyK0/ECyie3YiuMknvgeChxkZYMUcaSRZu49Z+bOmbnAAUgKSTk1fkiyrblpj2OceycAwGAwsCQfHslfkAyapRwmDQDMZrP3q9XqZ57n07IsR0mSPE2S5ElZlqM8z++KoviVJMnHtuZvSXEcvyXJoiiYZRlVlXEcp3Ecp6rKLMu4XC5JknEcf95rhaSMx2MXRdFtp9N5tF6vFYAlqc45CwDe+1pEDIA6DEPZbreLuq4fX19fF4GIME3TjqpeVFUlImIBiIjY3W5HADDG7I2zVVUBQNcY0wNQGJLm8vIyB/Cj1+uJqtZ7b6RBy6u62+0KgNurq6s7ksYMh0MhKdbaD+v1Ojs7OwtUVY+8gjrnrPe+VNV3IlID+LM7SSMiOp1On52fn4/qun7gvWdzb6gqnXN0zu2Wy+XzKIq+7TWmKVVJBlEUfV+tVi+stRoEAVSVJBkEgYZhaIqieNWIAxG5VyVubm4cAEwmk5ebzYaLxcKnaVp57zmbzV63Of/EnjCfz99476mqnM/nn04StwwLmp/5JUmSr+3YyWg3UL/fN/gfnNLCvwFkHV3IO7cjRQAAAABJRU5ErkJggg==</element>
+	</images>
+</root>
